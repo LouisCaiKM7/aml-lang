@@ -1,0 +1,112 @@
+-- Linear Algebra Operations
+
+PRINT('=== Vector Operations ===');
+v1: NEW <3.0, 4.0, 0.0>;
+v2: NEW <1.0, 0.0, 2.0>;
+
+PRINT('v1 =', v1);
+PRINT('v2 =', v2);
+
+-- Dot product
+dot: NEW DOTPRODUCT(v1, v2);
+PRINT('v1 · v2 =', dot);
+
+-- Cross product (3D only)
+cross: NEW CROSSPRODUCT(v1, v2);
+PRINT('v1 × v2 =', cross);
+
+-- Magnitude
+mag1: NEW MAGNITUDE(v1);
+PRINT('|v1| =', mag1);
+
+-- Normalize
+unit1: NEW NORMALIZE(v1);
+PRINT('v1 normalized =', unit1);
+PRINT('Magnitude of normalized:', MAGNITUDE(unit1));
+
+-- Distance
+dist: NEW DISTANCE(v1, v2);
+PRINT('Distance(v1, v2) =', dist);
+
+PRINT('');
+PRINT('=== Matrix Operations ===');
+
+-- Create matrices
+m1: NEW <
+    <1.0, 2.0, 3.0>,
+    <4.0, 5.0, 6.0>
+>;
+
+m2: NEW <
+    <7.0, 8.0>,
+    <9.0, 10.0>,
+    <11.0, 12.0>
+>;
+
+PRINT('Matrix M1:');
+PRINT(m1);
+PRINT('Matrix M2:');
+PRINT(m2);
+
+-- Transpose
+m1t: NEW TRANSPOSE(m1);
+PRINT('M1 transposed:');
+PRINT(m1t);
+
+-- Matrix multiplication
+prod: NEW MATMUL(m1, m2);
+PRINT('M1 * M2:');
+PRINT(prod);
+
+-- Special matrices
+PRINT('');
+PRINT('=== Special Matrices ===');
+identity: NEW IDENTITY(3);
+PRINT('3x3 Identity:');
+PRINT(identity);
+
+zeros: NEW ZEROS(2, 3);
+PRINT('2x3 Zeros:');
+PRINT(zeros);
+
+ones: NEW ONES(2, 2);
+PRINT('2x2 Ones:');
+PRINT(ones);
+
+diag: NEW DIAGONAL(<1.0, 2.0, 3.0>);
+PRINT('Diagonal matrix:');
+PRINT(diag);
+
+PRINT('');
+PRINT('=== Matrix Properties ===');
+
+square: NEW <
+    <1.0, 2.0, 3.0>,
+    <4.0, 5.0, 6.0>,
+    <7.0, 8.0, 9.0>
+>;
+
+PRINT('Square matrix:');
+PRINT(square);
+PRINT('Trace:', TRACE(square));
+
+-- Determinant and inverse (2x2 and 3x3 only)
+mat2x2: NEW <
+    <4.0, 3.0>,
+    <3.0, 2.0>
+>;
+
+PRINT('');
+PRINT('2x2 Matrix:');
+PRINT(mat2x2);
+det: NEW DETERMINANT(mat2x2);
+PRINT('Determinant:', det);
+
+inv: NEW INVERSE(mat2x2);
+PRINT('Inverse:');
+PRINT(inv);
+
+-- Verify: M * M^-1 = I
+verify: NEW MATMUL(mat2x2, inv);
+PRINT('M * M^-1 (should be identity):');
+PRINT(verify);

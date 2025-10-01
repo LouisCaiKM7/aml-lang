@@ -1,0 +1,80 @@
+-- File I/O Operations
+
+PRINT('=== Writing to File ===');
+
+-- Write simple text
+WRITEFILE('test_output.txt', 'Hello from AML!');
+PRINT('File written: test_output.txt');
+
+-- Read it back
+content: NEW READFILE('test_output.txt');
+PRINT('Content:', content);
+
+PRINT('');
+PRINT('=== JSON Operations ===');
+
+-- Create data structure
+data: NEW <
+    <'name', 'Alice'>,
+    <'age', 30>,
+    <'scores', <95, 87, 92>>
+>;
+
+PRINT('Data structure:', data);
+
+-- Convert to JSON
+json_str: NEW TOJSON(data);
+PRINT('JSON:', json_str);
+
+-- Write JSON to file
+WRITEFILE('data.json', json_str);
+
+-- Read and parse JSON
+json_content: NEW READFILE('data.json');
+parsed: NEW FROMJSON(json_content);
+PRINT('Parsed back:', parsed);
+
+PRINT('');
+PRINT('=== Channel-based I/O ===');
+
+-- Open file for writing
+ch: NEW OPEN('numbers.txt', 'w');
+
+-- Write multiple lines
+FOR i = 1 TO 10 DO (
+    line: NEW 'Number: ' | TOSTRING(i);
+    WRITELINE(ch, line)
+);
+
+CLOSE(ch);
+PRINT('Written 10 lines to numbers.txt');
+
+-- Read file line by line
+ch_read: NEW OPEN('numbers.txt', 'r');
+PRINT('Reading back:');
+FOR i = 1 TO 5 DO (
+    line: NEW READ(ch_read);
+    PRINT('  ', line)
+);
+CLOSE(ch_read);
+
+PRINT('');
+PRINT('=== File System Operations ===');
+
+PRINT('Current directory:', GETCWD());
+
+-- Check file existence
+PRINT('test_output.txt exists?', EXISTS('test_output.txt'));
+PRINT('nonexistent.txt exists?', EXISTS('nonexistent.txt'));
+
+-- File info
+IF EXISTS('test_output.txt') THEN (
+    PRINT('Is file?', ISFILE('test_output.txt'));
+    PRINT('File size:', FILESIZE('test_output.txt'), 'bytes')
+);
+
+-- List current directory
+PRINT('');
+PRINT('Directory contents:');
+files: NEW LISTDIR();
+PRINT(files);

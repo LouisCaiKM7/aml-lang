@@ -1,0 +1,82 @@
+-- Advanced Aggregate Functions
+
+PRINT('=== Sequence Generation ===');
+iota10: NEW IOTA(10);
+PRINT('IOTA(10):', iota10);
+
+range1: NEW RANGE(5, 15, 2);
+PRINT('RANGE(5, 15, 2):', range1);
+
+PRINT('');
+PRINT('=== Sorting & Ordering ===');
+unsorted: NEW <5, 2, 8, 1, 9, 3>;
+PRINT('Unsorted:', unsorted);
+PRINT('SORT:', SORT(unsorted));
+PRINT('REVERSE:', REVERSE(unsorted));
+
+PRINT('');
+PRINT('=== Set Operations ===');
+dup: NEW <1, 2, 2, 3, 3, 3, 4>;
+PRINT('With duplicates:', dup);
+PRINT('UNIQUE:', UNIQUE(dup));
+
+PRINT('');
+PRINT('=== Slicing & Selecting ===');
+data: NEW <10, 20, 30, 40, 50, 60, 70>;
+PRINT('Data:', data);
+PRINT('TAKE(3):', TAKE(3, data));
+PRINT('DROP(2):', DROP(2, data));
+PRINT('SLICE(3, 6):', SLICE(3, 6, data));
+
+PRINT('');
+PRINT('=== Zipping & Pairing ===');
+names: NEW <'Alice', 'Bob', 'Charlie'>;
+ages: NEW <25, 30, 35>;
+paired: NEW ZIP(names, ages);
+PRINT('Names:', names);
+PRINT('Ages:', ages);
+PRINT('ZIP:', paired);
+
+enumerated: NEW ENUMERATE(names);
+PRINT('ENUMERATE:', enumerated);
+
+PRINT('');
+PRINT('=== Searching ===');
+haystack: NEW <10, 20, 30, 20, 40>;
+PRINT('Data:', haystack);
+PRINT('CONTAINS(haystack, 30):', CONTAINS(haystack, 30));
+PRINT('CONTAINS(haystack, 99):', CONTAINS(haystack, 99));
+PRINT('INDEXOF(haystack, 20):', INDEXOF(haystack, 20));
+PRINT('COUNT(haystack, 20):', COUNT(haystack, 20));
+
+PRINT('');
+PRINT('=== Building Aggregates ===');
+rep: NEW REPLICATE(5, 'X');
+PRINT('REPLICATE(5, X):', rep);
+
+app: NEW APPEND(<1, 2, 3>, 4);
+PRINT('APPEND(<1,2,3>, 4):', app);
+
+pre: NEW PREPEND(0, <1, 2, 3>);
+PRINT('PREPEND(0, <1,2,3>):', pre);
+
+PRINT('');
+PRINT('=== Flattening ===');
+nested: NEW <<1, 2>, <3, 4>, <5>>;
+PRINT('Nested:', nested);
+PRINT('FLATTEN:', FLATTEN(nested));
+
+PRINT('');
+PRINT('=== String Operations ===');
+words: NEW <'Hello', 'World', 'AML'>;
+joined: NEW JOIN(words, ' ');
+PRINT('Words:', words);
+PRINT('JOIN with space:', joined);
+
+PRINT('');
+PRINT('=== Reshaping ===');
+linear: NEW IOTA(12);
+matrix: NEW RESHAPE(linear, 3, 4);
+PRINT('Linear:', linear);
+PRINT('Reshaped to 3x4:');
+PRINT(matrix);

@@ -1,0 +1,60 @@
+-- Matrix and Vector Operations
+
+-- Define vectors
+v1: NEW <1, 2, 3>;
+v2: NEW <4, 5, 6>;
+
+PRINT('Vector 1:', v1);
+PRINT('Vector 2:', v2);
+
+-- Vector operations
+sum: NEW v1 + v2;
+PRINT('v1 + v2:', sum);
+
+diff: NEW v1 - v2;
+PRINT('v1 - v2:', diff);
+
+scaled: NEW v1 * 3;
+PRINT('v1 * 3:', scaled);
+
+-- Define matrix (as aggregate of rows)
+matrix: NEW <
+    <1, 2, 3>,
+    <4, 5, 6>,
+    <7, 8, 9>
+>;
+PRINT('Matrix:', matrix);
+
+-- Matrix row access
+row1: NEW matrix(1);
+row2: NEW matrix(2);
+PRINT('Row 1:', row1);
+PRINT('Row 2:', row2);
+
+-- Element-wise matrix operations
+matrix2: NEW <
+    <9, 8, 7>,
+    <6, 5, 4>,
+    <3, 2, 1>
+>;
+
+matsum: NEW matrix + matrix2;
+PRINT('Matrix sum:', matsum);
+
+-- Scalar multiplication of matrix
+scaled_matrix: NEW matrix * 2;
+PRINT('Matrix * 2:', scaled_matrix);
+
+-- Vector magnitude helper
+MAGNITUDE: SUBR(vec);
+    sum_sq: NEW 0.0;
+    size: NEW AGGSIZE(vec);
+    FOR i = 1 TO size DO (
+        elem: NEW vec(i);
+        sum_sq = sum_sq + elem * elem
+    );
+    RETURN(SQRT(sum_sq));
+END;
+
+mag1: NEW MAGNITUDE(<3.0, 4.0>);
+PRINT('Magnitude of <3, 4>:', mag1);

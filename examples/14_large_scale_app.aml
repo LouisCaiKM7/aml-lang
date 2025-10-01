@@ -1,0 +1,130 @@
+-- Large-Scale Application Example
+-- Data Analysis Pipeline
+
+PRINT('=== Data Analysis Pipeline ===');
+PRINT('Processing large dataset...');
+PRINT('');
+
+-- Generate synthetic dataset
+PRINT('Step 1: Generating data');
+SETSEED(42);
+dataset: NEW <>;
+FOR i = 1 TO 100 DO (
+    record: NEW <
+        i,
+        RANDOMINT(18, 65),
+        RANDOMINT(50, 100),
+        RANDCHOICE(<'A', 'B', 'C', 'D'>)
+    >;
+    dataset = APPEND(dataset, record)
+);
+PRINT('Generated 100 records');
+
+-- Extract columns
+PRINT('');
+PRINT('Step 2: Extracting columns');
+
+ids: NEW <>;
+ages: NEW <>;
+scores: NEW <>;
+grades: NEW <>;
+
+FOR i = 1 TO AGGSIZE(dataset) DO (
+    record: NEW dataset(i);
+    ids = APPEND(ids, record(1));
+    ages = APPEND(ages, record(2));
+    scores = APPEND(scores, record(3));
+    grades = APPEND(grades, record(4))
+);
+
+PRINT('Extracted columns');
+
+-- Statistical analysis
+PRINT('');
+PRINT('Step 3: Statistical Analysis');
+PRINT('Age Statistics:');
+PRINT('  Mean:', MEAN(ages));
+PRINT('  Median:', MEDIAN(ages));
+PRINT('  Std Dev:', STDDEV(ages));
+PRINT('  Range:', MIN(ages), 'to', MAX(ages));
+
+PRINT('');
+PRINT('Score Statistics:');
+PRINT('  Mean:', MEAN(scores));
+PRINT('  Median:', MEDIAN(scores));
+PRINT('  Std Dev:', STDDEV(scores));
+PRINT('  25th percentile:', QUANTILE(scores, 0.25));
+PRINT('  75th percentile:', QUANTILE(scores, 0.75));
+
+-- Filter high performers
+PRINT('');
+PRINT('Step 4: Filtering');
+high_performers: NEW <>;
+FOR i = 1 TO AGGSIZE(scores) DO (
+    IF scores(i) GE 80 THEN (
+        high_performers = APPEND(high_performers, dataset(i))
+    )
+);
+PRINT('High performers (score >= 80):', AGGSIZE(high_performers));
+
+-- Group by grade
+PRINT('');
+PRINT('Step 5: Grouping');
+grade_counts: NEW <0, 0, 0, 0>;  -- A, B, C, D
+FOR i = 1 TO AGGSIZE(grades) DO (
+    grade: NEW grades(i);
+    IF grade EQ 'A' THEN grade_counts(1) = grade_counts(1) + 1;
+    IF grade EQ 'B' THEN grade_counts(2) = grade_counts(2) + 1;
+    IF grade EQ 'C' THEN grade_counts(3) = grade_counts(3) + 1;
+    IF grade EQ 'D' THEN grade_counts(4) = grade_counts(4) + 1
+);
+
+PRINT('Grade distribution:');
+PRINT('  A:', grade_counts(1));
+PRINT('  B:', grade_counts(2));
+PRINT('  C:', grade_counts(3));
+PRINT('  D:', grade_counts(4));
+
+-- Save to database
+PRINT('');
+PRINT('Step 6: Saving to database');
+db: NEW DBCONNECT('analysis.db');
+
+-- Create table
+DBCREATETABLE(db, 'records', <
+    'id INTEGER',
+    'age INTEGER',
+    'score INTEGER',
+    'grade TEXT'
+>);
+
+-- Insert first 10 records
+FOR i = 1 TO 10 DO (
+    record: NEW dataset(i);
+    DBINSERT(db, 'records', record)
+);
+PRINT('Saved 10 records to database');
+
+-- Export summary to JSON
+summary: NEW <
+    <'total_records', AGGSIZE(dataset)>,
+    <'mean_age', MEAN(ages)>,
+    <'mean_score', MEAN(scores)>,
+    <'high_performers', AGGSIZE(high_performers)>,
+    <'grade_A', grade_counts(1)>,
+    <'grade_B', grade_counts(2)>,
+    <'grade_C', grade_counts(3)>,
+    <'grade_D', grade_counts(4)>
+>;
+
+json_summary: NEW TOJSON(summary);
+WRITEFILE('summary.json', json_summary);
+PRINT('Summary saved to summary.json');
+
+-- Cleanup
+DBCLOSE(db);
+
+PRINT('');
+PRINT('=== Pipeline Complete ===');
+PRINT('Processed', AGGSIZE(dataset), 'records');
+PRINT('Time:', NOW());

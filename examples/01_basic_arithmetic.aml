@@ -1,0 +1,34 @@
+-- Basic Arithmetic Operations in AML
+
+-- Simple arithmetic
+x: NEW 10;
+y: NEW 20;
+z: NEW x + y;
+PRINT('Sum:', z);
+
+-- Integer and real coercion
+a: NEW 5;
+b: NEW 2.5;
+c: NEW a + b;
+PRINT('5 + 2.5 =', c);
+
+-- Integer division
+d: NEW 17 IDIV 5;
+PRINT('17 IDIV 5 =', d);
+
+-- Real division
+e: NEW 17 / 5;
+PRINT('17 / 5 =', e);
+
+-- Expression evaluation
+result: NEW (10 + 5) * 2 - 8 / 4;
+PRINT('(10 + 5) * 2 - 8 / 4 =', result);
+
+-- Boolean constants
+PRINT('TRUE =', TRUE);
+PRINT('FALSE =', FALSE);
+
+-- Relational operators
+PRINT('10 EQ 10:', 10 EQ 10);
+PRINT('5 LT 10:', 5 LT 10);
+PRINT('5 VS 10:', 5 VS 10);

@@ -1,0 +1,55 @@
+-- Advanced Mathematical Functions
+
+PRINT('=== Trigonometric Functions ===');
+angle: NEW PI / 4;  -- 45 degrees
+PRINT('sin(π/4) =', SIN(angle));
+PRINT('cos(π/4) =', COS(angle));
+PRINT('tan(π/4) =', TAN(angle));
+
+-- Inverse trig
+PRINT('asin(0.5) =', ASIN(0.5));
+PRINT('acos(0.5) =', ACOS(0.5));
+PRINT('atan(1) =', ATAN(1.0));
+
+-- Convert between degrees and radians
+deg90: NEW 90.0;
+rad90: NEW RADIANS(deg90);
+PRINT('90 degrees =', rad90, 'radians');
+PRINT('π/2 radians =', DEGREES(PI / 2), 'degrees');
+
+PRINT('');
+PRINT('=== Exponential & Logarithmic ===');
+PRINT('e^2 =', EXP(2.0));
+PRINT('ln(e) =', LOG(E));
+PRINT('log10(100) =', LOG10(100.0));
+PRINT('2^10 =', POW(2.0, 10.0));
+
+PRINT('');
+PRINT('=== Rounding Functions ===');
+nums: NEW <3.2, 3.5, 3.8, -2.5>;
+PRINT('Numbers:', nums);
+PRINT('ROUND:', ROUND(nums));
+PRINT('FLOOR:', FLOOR(nums));
+PRINT('CEIL:', CEIL(nums));
+
+PRINT('');
+PRINT('=== Min/Max ===');
+data: NEW <5, 2, 9, 1, 7>;
+PRINT('Data:', data);
+PRINT('MIN:', MIN(data));
+PRINT('MAX:', MAX(data));
+PRINT('MAX(10, 5, 8):', MAX(10, 5, 8));
+
+PRINT('');
+PRINT('=== Special Functions ===');
+PRINT('SIGN(<-5, 0, 5>):', SIGN(<-5, 0, 5>));
+PRINT('HYPOT(3, 4):', HYPOT(3.0, 4.0));
+PRINT('FACTORIAL(6):', FACTORIAL(6));
+PRINT('GCD(48, 18):', GCD(48, 18));
+PRINT('LCM(12, 18):', LCM(12, 18));
+
+PRINT('');
+PRINT('=== Constants ===');
+PRINT('PI =', PI);
+PRINT('E =', E);
+PRINT('TAU =', TAU);

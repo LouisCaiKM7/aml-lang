@@ -1,0 +1,31 @@
+-- Control Flow in AML
+
+-- IF-THEN-ELSE expression
+x: NEW 10;
+result: NEW IF x GT 5 THEN 'Greater' ELSE 'Less or equal';
+PRINT(result);
+
+-- WHILE loop
+counter: NEW 1;
+WHILE counter LE 5 DO (
+    PRINT('Counter:', counter);
+    counter = counter + 1
+);
+
+-- FOR loop
+PRINT('FOR loop:');
+FOR i = 1 TO 5 DO PRINT('i =', i);
+
+-- REPEAT-UNTIL loop
+n: NEW 1;
+REPEAT (
+    PRINT('n =', n);
+    n = n + 1
+) UNTIL n GT 5;
+
+-- Nested conditions
+a: NEW 15;
+status: NEW IF a LT 10 THEN 'Small' 
+            ELSE IF a LT 20 THEN 'Medium'
+            ELSE 'Large';
+PRINT('Status:', status);

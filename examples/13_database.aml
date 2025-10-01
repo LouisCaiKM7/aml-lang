@@ -1,0 +1,73 @@
+-- Database Operations with SQLite
+
+PRINT('=== Creating Database ===');
+
+-- Connect to database (creates if doesn't exist)
+db: NEW DBCONNECT('test.db');
+PRINT('Connected to database, ID:', db);
+
+-- Create table
+columns: NEW <
+    'id INTEGER PRIMARY KEY',
+    'name TEXT NOT NULL',
+    'age INTEGER',
+    'score REAL'
+>;
+
+DBCREATETABLE(db, 'students', columns);
+PRINT('Table created');
+
+PRINT('');
+PRINT('=== Inserting Data ===');
+
+-- Insert rows
+DBINSERT(db, 'students', <1, 'Alice', 25, 95.5>);
+DBINSERT(db, 'students', <2, 'Bob', 30, 87.3>);
+DBINSERT(db, 'students', <3, 'Charlie', 22, 91.8>);
+DBINSERT(db, 'students', <4, 'Diana', 28, 88.9>);
+PRINT('Inserted 4 students');
+
+PRINT('');
+PRINT('=== Querying Data ===');
+
+-- Select all
+results: NEW DBQUERY(db, 'SELECT * FROM students');
+PRINT('All students:', results);
+
+-- Select with condition
+high_scorers: NEW DBQUERY(db, 'SELECT name, score FROM students WHERE score > 90');
+PRINT('High scorers (>90):', high_scorers);
+
+-- Count
+count_result: NEW DBQUERY(db, 'SELECT COUNT(*) FROM students');
+PRINT('Total students:', count_result);
+
+-- Average
+avg_result: NEW DBQUERY(db, 'SELECT AVG(score) FROM students');
+PRINT('Average score:', avg_result);
+
+PRINT('');
+PRINT('=== Parameterized Queries ===');
+
+-- Query with parameters (prevents SQL injection)
+min_age: NEW 25;
+mature: NEW DBQUERY(db, 'SELECT name, age FROM students WHERE age >= ?', <min_age>);
+PRINT('Students age >= 25:', mature);
+
+PRINT('');
+PRINT('=== Updating Data ===');
+
+-- Update
+DBEXECUTE(db, 'UPDATE students SET age = 26 WHERE name = ?', <'Alice'>);
+updated: NEW DBQUERY(db, 'SELECT name, age FROM students WHERE name = ?', <'Alice'>);
+PRINT('After update:', updated);
+
+PRINT('');
+PRINT('=== Cleanup ===');
+
+-- Close connection
+DBCLOSE(db);
+PRINT('Database connection closed');
+
+-- Note: test.db file will be created in current directory
+PRINT('Database file: test.db');

@@ -1,0 +1,52 @@
+-- Subroutines in AML
+
+-- Simple subroutine with value parameter
+SQUARE: SUBR(x);
+    RETURN(x * x);
+END;
+
+result1: NEW SQUARE(5);
+PRINT('SQUARE(5) =', result1);
+
+-- Subroutine with multiple parameters
+ADD: SUBR(a, b);
+    RETURN(a + b);
+END;
+
+result2: NEW ADD(10, 20);
+PRINT('ADD(10, 20) =', result2);
+
+-- Recursive subroutine - Factorial
+FACTORIAL: SUBR(n);
+    IF n LE 1 THEN
+        RETURN(1)
+    ELSE
+        RETURN(n * FACTORIAL(n - 1));
+END;
+
+fact5: NEW FACTORIAL(5);
+PRINT('FACTORIAL(5) =', fact5);
+
+-- Subroutine with local variables
+COMPUTE: SUBR(x, y);
+    temp: NEW x * 2;
+    result: NEW temp + y;
+    RETURN(result);
+END;
+
+result3: NEW COMPUTE(5, 3);
+PRINT('COMPUTE(5, 3) =', result3);
+
+-- Subroutine that works with aggregates
+SUMVEC: SUBR(vec);
+    total: NEW 0;
+    size: NEW AGGSIZE(vec);
+    FOR i = 1 TO size DO (
+        total = total + vec(i)
+    );
+    RETURN(total);
+END;
+
+vec: NEW <1, 2, 3, 4, 5>;
+sum: NEW SUMVEC(vec);
+PRINT('Sum of', vec, '=', sum);

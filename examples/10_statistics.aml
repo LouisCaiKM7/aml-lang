@@ -1,0 +1,66 @@
+-- Statistics and Random Numbers
+
+PRINT('=== Descriptive Statistics ===');
+data: NEW <12, 15, 18, 20, 22, 25, 28, 30, 35, 40>;
+PRINT('Data:', data);
+
+PRINT('SUM:', SUM(data));
+PRINT('PRODUCT:', PRODUCT(<2, 3, 4>));
+PRINT('MEAN:', MEAN(data));
+PRINT('MEDIAN:', MEDIAN(data));
+PRINT('VARIANCE:', VARIANCE(data));
+PRINT('STDDEV:', STDDEV(data));
+
+values: NEW <1, 2, 2, 3, 3, 3, 4>;
+PRINT('');
+PRINT('Values:', values);
+PRINT('MODE:', MODE(values));
+
+PRINT('');
+PRINT('=== Quantiles ===');
+sorted_data: NEW SORT(data);
+PRINT('Sorted data:', sorted_data);
+PRINT('25th percentile:', QUANTILE(sorted_data, 0.25));
+PRINT('50th percentile (median):', QUANTILE(sorted_data, 0.5));
+PRINT('75th percentile:', QUANTILE(sorted_data, 0.75));
+
+PRINT('');
+PRINT('=== Random Numbers ===');
+SETSEED(42);  -- Set seed for reproducibility
+
+PRINT('Random [0,1):', RANDOM());
+PRINT('Random [0,1):', RANDOM());
+PRINT('Random [0,1):', RANDOM());
+
+PRINT('');
+PRINT('Random integers [1-100]:');
+FOR i = 1 TO 5 DO PRINT('  ', RANDOMINT(1, 100));
+
+PRINT('');
+colors: NEW <'Red', 'Green', 'Blue', 'Yellow'>;
+PRINT('Colors:', colors);
+PRINT('Random choice:', RANDCHOICE(colors));
+PRINT('Random choice:', RANDCHOICE(colors));
+
+PRINT('');
+deck: NEW IOTA(10);
+PRINT('Ordered:', deck);
+shuffled: NEW SHUFFLE(deck);
+PRINT('Shuffled:', shuffled);
+
+PRINT('');
+PRINT('=== Statistical Analysis ===');
+
+-- Generate sample data
+SETSEED(123);
+sample: NEW <>;
+FOR i = 1 TO 20 DO (
+    sample = APPEND(sample, RANDOMINT(1, 100))
+);
+
+PRINT('Sample (n=20):', sample);
+PRINT('Mean:', MEAN(sample));
+PRINT('Std Dev:', STDDEV(sample));
+PRINT('Min:', MIN(sample));
+PRINT('Max:', MAX(sample));
+PRINT('Range:', MAX(sample) - MIN(sample));

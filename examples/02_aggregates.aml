@@ -1,0 +1,39 @@
+-- Aggregate Operations in AML
+
+-- Create aggregates
+vec1: NEW <1, 2, 3>;
+vec2: NEW <4, 5, 6>;
+PRINT('vec1:', vec1);
+PRINT('vec2:', vec2);
+
+-- Element-wise addition
+vec3: NEW vec1 + vec2;
+PRINT('vec1 + vec2:', vec3);
+
+-- Scalar operations on aggregates
+vec4: NEW vec1 * 2;
+PRINT('vec1 * 2:', vec4);
+
+-- Aggregate concatenation
+vec5: NEW vec1 # vec2;
+PRINT('vec1 # vec2:', vec5);
+
+-- Replication operator
+vec6: NEW 4 OF 5;
+PRINT('4 OF 5:', vec6);
+
+-- Nested aggregates
+matrix: NEW <<1, 2>, <3, 4>, <5, 6>>;
+PRINT('Matrix:', matrix);
+
+-- Aggregate size
+size: NEW AGGSIZE(vec1);
+PRINT('Size of vec1:', size);
+
+-- Index access (1-based)
+elem: NEW vec1(2);
+PRINT('vec1(2):', elem);
+
+-- Element-wise square root
+roots: NEW SQRT(<1.0, 4.0, 9.0, 16.0>);
+PRINT('Square roots:', roots);

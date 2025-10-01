@@ -1,0 +1,26 @@
+-- String Operations in AML
+
+-- String literals
+str1: NEW 'Hello';
+str2: NEW 'World';
+PRINT(str1, str2);
+
+-- String concatenation with | operator
+greeting: NEW str1 | ' ' | str2 | '!';
+PRINT(greeting);
+
+-- String length
+len: NEW LENGTH(greeting);
+PRINT('Length:', len);
+
+-- Create string of blanks
+spaces: NEW STRING(5);
+PRINT('String of 5 blanks between:', '|' | spaces | '|');
+
+-- String comparison
+PRINT('Hello EQ World:', 'Hello' EQ 'World');
+PRINT('abc LT def:', 'abc' LT 'def');
+
+-- Strings in aggregates
+words: NEW <'AML', 'is', 'a', 'powerful', 'language'>;
+PRINT('Words:', words);
